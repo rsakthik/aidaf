@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -12,7 +11,6 @@ import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { useToast } from '@/hooks/use-toast';
-
 const formSchema = z.object({
   facilityType: z.string().min(1, "Please select a facility type"),
   certificationLevel: z.string().min(1, "Please select a certification level"),
@@ -25,30 +23,20 @@ const formSchema = z.object({
   dealerContactName: z.string().min(1, "Dealer contact name is required"),
   dealerEmail: z.string().email("Please enter a valid email address"),
   dealerPhone: z.string().regex(/^\(\d{3}\) \d{3}-\d{4}$/, "Please enter a valid US phone number (XXX) XXX-XXXX"),
-  dealerInitials: z.string().min(1, "Dealer initials are required"),
+  dealerInitials: z.string().min(1, "Dealer initials are required")
 });
-
-const US_STATES = [
-  'Alabama', 'Alaska', 'Arizona', 'Arkansas', 'California', 'Colorado', 'Connecticut', 'Delaware',
-  'Florida', 'Georgia', 'Hawaii', 'Idaho', 'Illinois', 'Indiana', 'Iowa', 'Kansas', 'Kentucky',
-  'Louisiana', 'Maine', 'Maryland', 'Massachusetts', 'Michigan', 'Minnesota', 'Mississippi',
-  'Missouri', 'Montana', 'Nebraska', 'Nevada', 'New Hampshire', 'New Jersey', 'New Mexico',
-  'New York', 'North Carolina', 'North Dakota', 'Ohio', 'Oklahoma', 'Oregon', 'Pennsylvania',
-  'Rhode Island', 'South Carolina', 'South Dakota', 'Tennessee', 'Texas', 'Utah', 'Vermont',
-  'Virginia', 'Washington', 'West Virginia', 'Wisconsin', 'Wyoming'
-];
-
+const US_STATES = ['Alabama', 'Alaska', 'Arizona', 'Arkansas', 'California', 'Colorado', 'Connecticut', 'Delaware', 'Florida', 'Georgia', 'Hawaii', 'Idaho', 'Illinois', 'Indiana', 'Iowa', 'Kansas', 'Kentucky', 'Louisiana', 'Maine', 'Maryland', 'Massachusetts', 'Michigan', 'Minnesota', 'Mississippi', 'Missouri', 'Montana', 'Nebraska', 'Nevada', 'New Hampshire', 'New Jersey', 'New Mexico', 'New York', 'North Carolina', 'North Dakota', 'Ohio', 'Oklahoma', 'Oregon', 'Pennsylvania', 'Rhode Island', 'South Carolina', 'South Dakota', 'Tennessee', 'Texas', 'Utah', 'Vermont', 'Virginia', 'Washington', 'West Virginia', 'Wisconsin', 'Wyoming'];
 const CollisionCenter = () => {
-  const { toast } = useToast();
+  const {
+    toast
+  } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
-
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      addOnCertifications: [],
-    },
+      addOnCertifications: []
+    }
   });
-
   const formatPhoneNumber = (value: string) => {
     const phoneNumber = value.replace(/\D/g, '');
     if (phoneNumber.length === 10) {
@@ -56,48 +44,42 @@ const CollisionCenter = () => {
     }
     return value;
   };
-
   const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const formatted = formatPhoneNumber(e.target.value);
     form.setValue('dealerPhone', formatted);
   };
-
   const onSubmit = async (values: z.infer<typeof formSchema>) => {
     setIsSubmitting(true);
     console.log('Submitting application:', values);
-
     try {
       const response = await fetch('https://samplewebhook.com', {
         method: 'POST',
         headers: {
-          'Content-Type': 'application/json',
+          'Content-Type': 'application/json'
         },
         mode: 'no-cors',
         body: JSON.stringify({
           ...values,
           timestamp: new Date().toISOString(),
-          source: 'Mercedes-Benz Collision Center Application',
-        }),
+          source: 'Mercedes-Benz Collision Center Application'
+        })
       });
-
       toast({
         title: "Application Submitted",
-        description: "Your Mercedes-Benz Certified Collision Program application has been submitted successfully. You will receive a confirmation email shortly.",
+        description: "Your Mercedes-Benz Certified Collision Program application has been submitted successfully. You will receive a confirmation email shortly."
       });
     } catch (error) {
       console.error('Error submitting application:', error);
       toast({
         title: "Submission Error",
         description: "There was an error submitting your application. Please try again.",
-        variant: "destructive",
+        variant: "destructive"
       });
     } finally {
       setIsSubmitting(false);
     }
   };
-
-  return (
-    <div className="min-h-screen">
+  return <div className="min-h-screen">
       <Header />
       <main className="py-20">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -112,7 +94,7 @@ const CollisionCenter = () => {
             
             <br /><br />
             
-            <p className="text-lg text-mercedes-gray-medium max-w-4xl mx-auto mb-8">
+            <p className="text-lg text-mercedes-gray-medium ">
               Please select one of the following options to get started:
             </p>
           </div>
@@ -121,94 +103,66 @@ const CollisionCenter = () => {
             <Form {...form}>
               <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
                 {/* Facility Type Selection */}
-                <FormField
-                  control={form.control}
-                  name="facilityType"
-                  render={({ field }) => (
-                    <FormItem className="space-y-4">
+                <FormField control={form.control} name="facilityType" render={({
+                field
+              }) => <FormItem className="space-y-4">
                       <div className="space-y-3">
                         <div className="flex items-center space-x-2">
-                          <Checkbox
-                            id="dealer-owned"
-                            checked={field.value === "dealer-owned"}
-                            onCheckedChange={(checked) => {
-                              if (checked) field.onChange("dealer-owned");
-                            }}
-                          />
+                          <Checkbox id="dealer-owned" checked={field.value === "dealer-owned"} onCheckedChange={checked => {
+                      if (checked) field.onChange("dealer-owned");
+                    }} />
                           <Label htmlFor="dealer-owned" className="text-sm">
                             Mercedes-Benz Dealer-Owned Collision Center (operating as part of the Mercedes-Benz Dealership)
                           </Label>
                         </div>
                         <div className="flex items-center space-x-2">
-                          <Checkbox
-                            id="dealer-sponsored"
-                            checked={field.value === "dealer-sponsored"}
-                            onCheckedChange={(checked) => {
-                              if (checked) field.onChange("dealer-sponsored");
-                            }}
-                          />
+                          <Checkbox id="dealer-sponsored" checked={field.value === "dealer-sponsored"} onCheckedChange={checked => {
+                      if (checked) field.onChange("dealer-sponsored");
+                    }} />
                           <Label htmlFor="dealer-sponsored" className="text-sm">
                             Mercedes-Benz Dealer-Sponsored Independent Collision Center
                           </Label>
                         </div>
                       </div>
                       <FormMessage />
-                    </FormItem>
-                  )}
-                />
+                    </FormItem>} />
 
                 {/* Certification Level */}
                 <div className="space-y-4">
                   <p className="text-lg text-mercedes-gray-medium">
                     Please select one of the following certification levels you would like to apply for:
                   </p>
-                  <FormField
-                    control={form.control}
-                    name="certificationLevel"
-                    render={({ field }) => (
-                      <FormItem className="space-y-4">
+                  <FormField control={form.control} name="certificationLevel" render={({
+                  field
+                }) => <FormItem className="space-y-4">
                         <div className="space-y-3">
                           <div className="flex items-center space-x-2">
-                            <Checkbox
-                              id="base-certified"
-                              checked={field.value === "base-certified"}
-                              onCheckedChange={(checked) => {
-                                if (checked) field.onChange("base-certified");
-                              }}
-                            />
+                            <Checkbox id="base-certified" checked={field.value === "base-certified"} onCheckedChange={checked => {
+                        if (checked) field.onChange("base-certified");
+                      }} />
                             <Label htmlFor="base-certified" className="text-sm">
                               Base Certified Collision Program
                             </Label>
                           </div>
                           <div className="flex items-center space-x-2">
-                            <Checkbox
-                              id="elite-certified"
-                              checked={field.value === "elite-certified"}
-                              onCheckedChange={(checked) => {
-                                if (checked) field.onChange("elite-certified");
-                              }}
-                            />
+                            <Checkbox id="elite-certified" checked={field.value === "elite-certified"} onCheckedChange={checked => {
+                        if (checked) field.onChange("elite-certified");
+                      }} />
                             <Label htmlFor="elite-certified" className="text-sm">
                               Elite Certified Collision Program (Aluminum Structural Certification)
                             </Label>
                           </div>
                           <div className="flex items-center space-x-2">
-                            <Checkbox
-                              id="vans-only"
-                              checked={field.value === "vans-only"}
-                              onCheckedChange={(checked) => {
-                                if (checked) field.onChange("vans-only");
-                              }}
-                            />
+                            <Checkbox id="vans-only" checked={field.value === "vans-only"} onCheckedChange={checked => {
+                        if (checked) field.onChange("vans-only");
+                      }} />
                             <Label htmlFor="vans-only" className="text-sm">
                               Vans Only Certified Collision Program
                             </Label>
                           </div>
                         </div>
                         <FormMessage />
-                      </FormItem>
-                    )}
-                  />
+                      </FormItem>} />
                 </div>
 
                 {/* Add-on Certifications */}
@@ -216,53 +170,33 @@ const CollisionCenter = () => {
                   <p className="text-lg text-mercedes-gray-medium">
                     Please select one or more add on certifications:
                   </p>
-                  <FormField
-                    control={form.control}
-                    name="addOnCertifications"
-                    render={() => (
-                      <FormItem className="space-y-4">
+                  <FormField control={form.control} name="addOnCertifications" render={() => <FormItem className="space-y-4">
                         <div className="space-y-3">
-                          {[
-                            { id: "electric", label: "Mercedes-Benz Electric Certified Collision Program (please note, only available as an add-on to Elite)" },
-                            { id: "vans-addon", label: "Vans Certified Collision Program (as add on to a BASE and ELITE certification)" },
-                            { id: "none", label: "None at this time- Note: You may add these electives at a later date" }
-                          ].map((item) => (
-                            <FormField
-                              key={item.id}
-                              control={form.control}
-                              name="addOnCertifications"
-                              render={({ field }) => {
-                                return (
-                                  <FormItem
-                                    key={item.id}
-                                    className="flex flex-row items-start space-x-3 space-y-0"
-                                  >
+                          {[{
+                      id: "electric",
+                      label: "Mercedes-Benz Electric Certified Collision Program (please note, only available as an add-on to Elite)"
+                    }, {
+                      id: "vans-addon",
+                      label: "Vans Certified Collision Program (as add on to a BASE and ELITE certification)"
+                    }, {
+                      id: "none",
+                      label: "None at this time- Note: You may add these electives at a later date"
+                    }].map(item => <FormField key={item.id} control={form.control} name="addOnCertifications" render={({
+                      field
+                    }) => {
+                      return <FormItem key={item.id} className="flex flex-row items-start space-x-3 space-y-0">
                                     <FormControl>
-                                      <Checkbox
-                                        checked={field.value?.includes(item.id)}
-                                        onCheckedChange={(checked) => {
-                                          return checked
-                                            ? field.onChange([...field.value, item.id])
-                                            : field.onChange(
-                                                field.value?.filter(
-                                                  (value) => value !== item.id
-                                                )
-                                              )
-                                        }}
-                                      />
+                                      <Checkbox checked={field.value?.includes(item.id)} onCheckedChange={checked => {
+                            return checked ? field.onChange([...field.value, item.id]) : field.onChange(field.value?.filter(value => value !== item.id));
+                          }} />
                                     </FormControl>
                                     <FormLabel className="text-sm font-normal">
                                       {item.label}
                                     </FormLabel>
-                                  </FormItem>
-                                )
-                              }}
-                            />
-                          ))}
+                                  </FormItem>;
+                    }} />)}
                         </div>
-                      </FormItem>
-                    )}
-                  />
+                      </FormItem>} />
                 </div>
 
                 <div className="py-4">
@@ -285,53 +219,39 @@ const CollisionCenter = () => {
                   </h2>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <FormField
-                      control={form.control}
-                      name="facilityName"
-                      render={({ field }) => (
-                        <FormItem>
+                    <FormField control={form.control} name="facilityName" render={({
+                    field
+                  }) => <FormItem>
                           <FormLabel>Facility Name:</FormLabel>
                           <FormControl>
                             <Input {...field} />
                           </FormControl>
                           <FormMessage />
-                        </FormItem>
-                      )}
-                    />
+                        </FormItem>} />
 
-                    <FormField
-                      control={form.control}
-                      name="address"
-                      render={({ field }) => (
-                        <FormItem>
+                    <FormField control={form.control} name="address" render={({
+                    field
+                  }) => <FormItem>
                           <FormLabel>Address:</FormLabel>
                           <FormControl>
                             <Input {...field} />
                           </FormControl>
                           <FormMessage />
-                        </FormItem>
-                      )}
-                    />
+                        </FormItem>} />
 
-                    <FormField
-                      control={form.control}
-                      name="city"
-                      render={({ field }) => (
-                        <FormItem>
+                    <FormField control={form.control} name="city" render={({
+                    field
+                  }) => <FormItem>
                           <FormLabel>City:</FormLabel>
                           <FormControl>
                             <Input {...field} />
                           </FormControl>
                           <FormMessage />
-                        </FormItem>
-                      )}
-                    />
+                        </FormItem>} />
 
-                    <FormField
-                      control={form.control}
-                      name="state"
-                      render={({ field }) => (
-                        <FormItem>
+                    <FormField control={form.control} name="state" render={({
+                    field
+                  }) => <FormItem>
                           <FormLabel>State:</FormLabel>
                           <Select onValueChange={field.onChange} defaultValue={field.value}>
                             <FormControl>
@@ -340,100 +260,68 @@ const CollisionCenter = () => {
                               </SelectTrigger>
                             </FormControl>
                             <SelectContent>
-                              {US_STATES.map((state) => (
-                                <SelectItem key={state} value={state}>
+                              {US_STATES.map(state => <SelectItem key={state} value={state}>
                                   {state}
-                                </SelectItem>
-                              ))}
+                                </SelectItem>)}
                             </SelectContent>
                           </Select>
                           <FormMessage />
-                        </FormItem>
-                      )}
-                    />
+                        </FormItem>} />
 
-                    <FormField
-                      control={form.control}
-                      name="zipCode"
-                      render={({ field }) => (
-                        <FormItem>
+                    <FormField control={form.control} name="zipCode" render={({
+                    field
+                  }) => <FormItem>
                           <FormLabel>Zip Code:</FormLabel>
                           <FormControl>
                             <Input {...field} />
                           </FormControl>
                           <FormMessage />
-                        </FormItem>
-                      )}
-                    />
+                        </FormItem>} />
 
-                    <FormField
-                      control={form.control}
-                      name="dealerContactName"
-                      render={({ field }) => (
-                        <FormItem>
+                    <FormField control={form.control} name="dealerContactName" render={({
+                    field
+                  }) => <FormItem>
                           <FormLabel>Dealer Contact Name:</FormLabel>
                           <FormControl>
                             <Input {...field} />
                           </FormControl>
                           <FormMessage />
-                        </FormItem>
-                      )}
-                    />
+                        </FormItem>} />
 
-                    <FormField
-                      control={form.control}
-                      name="dealerEmail"
-                      render={({ field }) => (
-                        <FormItem>
+                    <FormField control={form.control} name="dealerEmail" render={({
+                    field
+                  }) => <FormItem>
                           <FormLabel>Dealer Email ID:</FormLabel>
                           <FormControl>
                             <Input type="email" {...field} />
                           </FormControl>
                           <FormMessage />
-                        </FormItem>
-                      )}
-                    />
+                        </FormItem>} />
 
-                    <FormField
-                      control={form.control}
-                      name="dealerPhone"
-                      render={({ field }) => (
-                        <FormItem>
+                    <FormField control={form.control} name="dealerPhone" render={({
+                    field
+                  }) => <FormItem>
                           <FormLabel>Dealer Phone Number:</FormLabel>
                           <FormControl>
-                            <Input
-                              {...field}
-                              onChange={handlePhoneChange}
-                              placeholder="(XXX) XXX-XXXX"
-                            />
+                            <Input {...field} onChange={handlePhoneChange} placeholder="(XXX) XXX-XXXX" />
                           </FormControl>
                           <FormMessage />
-                        </FormItem>
-                      )}
-                    />
+                        </FormItem>} />
 
-                    <FormField
-                      control={form.control}
-                      name="dealerInitials"
-                      render={({ field }) => (
-                        <FormItem>
+                    <FormField control={form.control} name="dealerInitials" render={({
+                    field
+                  }) => <FormItem>
                           <FormLabel>Dealer Initials:</FormLabel>
                           <FormControl>
                             <Input {...field} />
                           </FormControl>
                           <FormMessage />
-                        </FormItem>
-                      )}
-                    />
+                        </FormItem>} />
                   </div>
                 </div>
 
                 <div className="flex justify-center pt-6">
-                  <Button
-                    type="submit"
-                    disabled={isSubmitting}
-                    className="bg-mercedes-blue hover:bg-mercedes-blue-dark text-white px-8 py-3 text-lg"
-                  >
+                  <Button type="submit" disabled={isSubmitting} className="bg-mercedes-blue hover:bg-mercedes-blue-dark text-white px-8 py-3 text-lg">
                     {isSubmitting ? "Submitting..." : "Submit Application"}
                   </Button>
                 </div>
@@ -443,8 +331,6 @@ const CollisionCenter = () => {
         </div>
       </main>
       <Footer />
-    </div>
-  );
+    </div>;
 };
-
 export default CollisionCenter;
