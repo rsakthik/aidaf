@@ -11,6 +11,7 @@ import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { useToast } from '@/hooks/use-toast';
+
 const formSchema = z.object({
   facilityType: z.string().min(1, "Please select a facility type"),
   certificationLevel: z.string().min(1, "Please select a certification level"),
@@ -20,12 +21,14 @@ const formSchema = z.object({
   city: z.string().min(1, "City is required"),
   state: z.string().min(1, "State is required"),
   zipCode: z.string().min(5, "Zip code must be at least 5 characters"),
-  dealerContactName: z.string().min(1, "Dealer contact name is required"),
-  dealerEmail: z.string().email("Please enter a valid email address"),
-  dealerPhone: z.string().regex(/^\(\d{3}\) \d{3}-\d{4}$/, "Please enter a valid US phone number (XXX) XXX-XXXX"),
-  dealerInitials: z.string().min(1, "Dealer initials are required")
+  collisionCenterContactName: z.string().min(1, "Collision Center contact name is required"),
+  collisionCenterEmail: z.string().email("Please enter a valid email address"),
+  collisionCenterPhone: z.string().regex(/^\(\d{3}\) \d{3}-\d{4}$/, "Please enter a valid US phone number (XXX) XXX-XXXX"),
+  collisionCenterInitials: z.string().min(1, "Collision Center initials are required")
 });
+
 const US_STATES = ['Alabama', 'Alaska', 'Arizona', 'Arkansas', 'California', 'Colorado', 'Connecticut', 'Delaware', 'Florida', 'Georgia', 'Hawaii', 'Idaho', 'Illinois', 'Indiana', 'Iowa', 'Kansas', 'Kentucky', 'Louisiana', 'Maine', 'Maryland', 'Massachusetts', 'Michigan', 'Minnesota', 'Mississippi', 'Missouri', 'Montana', 'Nebraska', 'Nevada', 'New Hampshire', 'New Jersey', 'New Mexico', 'New York', 'North Carolina', 'North Dakota', 'Ohio', 'Oklahoma', 'Oregon', 'Pennsylvania', 'Rhode Island', 'South Carolina', 'South Dakota', 'Tennessee', 'Texas', 'Utah', 'Vermont', 'Virginia', 'Washington', 'West Virginia', 'Wisconsin', 'Wyoming'];
+
 const CollisionCenter = () => {
   const {
     toast
@@ -46,7 +49,7 @@ const CollisionCenter = () => {
   };
   const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const formatted = formatPhoneNumber(e.target.value);
-    form.setValue('dealerPhone', formatted);
+    form.setValue('collisionCenterPhone', formatted);
   };
   const onSubmit = async (values: z.infer<typeof formSchema>) => {
     setIsSubmitting(true);
@@ -278,45 +281,65 @@ const CollisionCenter = () => {
                           <FormMessage />
                         </FormItem>} />
 
-                    <FormField control={form.control} name="dealerContactName" render={({
-                    field
-                  }) => <FormItem>
-                          <FormLabel>Dealer Contact Name:</FormLabel>
+                    <FormField
+                      control={form.control}
+                      name="collisionCenterContactName"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Collision Center Contact Name:</FormLabel>
                           <FormControl>
                             <Input {...field} />
                           </FormControl>
                           <FormMessage />
-                        </FormItem>} />
+                        </FormItem>
+                      )}
+                    />
 
-                    <FormField control={form.control} name="dealerEmail" render={({
-                    field
-                  }) => <FormItem>
-                          <FormLabel>Dealer Email ID:</FormLabel>
+                    <FormField
+                      control={form.control}
+                      name="collisionCenterEmail"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Collision Center Email ID:</FormLabel>
                           <FormControl>
                             <Input type="email" {...field} />
                           </FormControl>
                           <FormMessage />
-                        </FormItem>} />
+                        </FormItem>
+                      )}
+                    />
 
-                    <FormField control={form.control} name="dealerPhone" render={({
-                    field
-                  }) => <FormItem>
-                          <FormLabel>Dealer Phone Number:</FormLabel>
+                    <FormField
+                      control={form.control}
+                      name="collisionCenterPhone"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Collision Center Phone Number:</FormLabel>
                           <FormControl>
-                            <Input {...field} onChange={handlePhoneChange} placeholder="(XXX) XXX-XXXX" />
+                            <Input 
+                              {...field} 
+                              onChange={handlePhoneChange}
+                              placeholder="(XXX) XXX-XXXX"
+                            />
                           </FormControl>
                           <FormMessage />
-                        </FormItem>} />
+                        </FormItem>
+                      )}
+                    />
 
-                    <FormField control={form.control} name="dealerInitials" render={({
-                    field
-                  }) => <FormItem>
-                          <FormLabel>Dealer Initials:</FormLabel>
+                    <FormField
+                      control={form.control}
+                      name="collisionCenterInitials"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Collision Center Initials:</FormLabel>
                           <FormControl>
                             <Input {...field} />
                           </FormControl>
                           <FormMessage />
-                        </FormItem>} />
+                        </FormItem>
+                      )}
+                    />
                   </div>
                 </div>
 
