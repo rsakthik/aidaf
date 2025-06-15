@@ -1,0 +1,37 @@
+
+import React from 'react';
+import Header from '@/components/Header';
+import Footer from '@/components/Footer';
+
+const Dealership = () => {
+  return (
+    <div className="min-h-screen">
+      <Header />
+      <main className="py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center animate-fade-in">
+            <h1 className="text-4xl font-bold text-mercedes-charcoal mb-4">
+              Dealership Information
+            </h1>
+            <p className="text-xl text-mercedes-gray-medium max-w-3xl mx-auto">
+              Learn more about our dealership, location, and comprehensive automotive services.
+            </p>
+          </div>
+          
+          <div className="mt-16 bg-white rounded-lg shadow-lg p-8 animate-fade-in-delay-1">
+            <h2 className="text-2xl font-semibold text-mercedes-charcoal mb-4">
+              Coming Soon
+            </h2>
+            <p className="text-mercedes-gray-medium">
+              This page will feature detailed dealership information including location details, 
+              service departments, sales team, and facility amenities.
+            </p>
+          </div>
+        </div>
+      </main>
+      <Footer />
+    </div>
+  );
+};
+
+export default Dealership;
