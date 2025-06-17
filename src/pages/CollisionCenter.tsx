@@ -53,7 +53,7 @@ const CollisionCenter = () => {
     setIsSubmitting(true);
     console.log('Submitting application:', values);
     try {
-      const response = await fetch('https://samplewebhook.com', {
+      const response = await fetch('https://mbcollision.app.n8n.cloud/webhook-test/mbcc', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
@@ -103,29 +103,34 @@ const CollisionCenter = () => {
             <Form {...form}>
               <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
                 {/* Facility Type Selection */}
-                <FormField control={form.control} name="facilityType" render={({
-                field
-              }) => <FormItem className="space-y-4">
-                      <div className="space-y-3">
-                        <div className="flex items-center space-x-2">
-                          <Checkbox id="dealer-owned" checked={field.value === "dealer-owned"} onCheckedChange={checked => {
-                      if (checked) field.onChange("dealer-owned");
-                    }} />
-                          <Label htmlFor="dealer-owned" className="text-sm">
-                            Mercedes-Benz Dealer-Owned Collision Center (operating as part of the Mercedes-Benz Dealership)
-                          </Label>
+                <div className="space-y-4">
+                  <p className="text-lg text-mercedes-gray-medium">
+                    Please select one of the following options to get started:
+                  </p>
+                  <FormField control={form.control} name="facilityType" render={({
+                  field
+                }) => <FormItem className="space-y-4">
+                        <div className="space-y-3">
+                          <div className="flex items-center space-x-2">
+                            <Checkbox id="dealer-owned" checked={field.value === "dealer-owned"} onCheckedChange={checked => {
+                        if (checked) field.onChange("dealer-owned");
+                      }} />
+                            <Label htmlFor="dealer-owned" className="text-sm">
+                              Mercedes-Benz Dealer-Owned Collision Center (operating as part of the Mercedes-Benz Dealership)
+                            </Label>
+                          </div>
+                          <div className="flex items-center space-x-2">
+                            <Checkbox id="dealer-sponsored" checked={field.value === "dealer-sponsored"} onCheckedChange={checked => {
+                        if (checked) field.onChange("dealer-sponsored");
+                      }} />
+                            <Label htmlFor="dealer-sponsored" className="text-sm">
+                              Mercedes-Benz Dealer-Sponsored Independent Collision Center
+                            </Label>
+                          </div>
                         </div>
-                        <div className="flex items-center space-x-2">
-                          <Checkbox id="dealer-sponsored" checked={field.value === "dealer-sponsored"} onCheckedChange={checked => {
-                      if (checked) field.onChange("dealer-sponsored");
-                    }} />
-                          <Label htmlFor="dealer-sponsored" className="text-sm">
-                            Mercedes-Benz Dealer-Sponsored Independent Collision Center
-                          </Label>
-                        </div>
-                      </div>
-                      <FormMessage />
-                    </FormItem>} />
+                        <FormMessage />
+                      </FormItem>} />
+                </div>
 
                 {/* Certification Level */}
                 <div className="space-y-4">
