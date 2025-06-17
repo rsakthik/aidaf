@@ -9,21 +9,20 @@ const Header = () => {
         <div className="flex justify-between items-center h-20">
           {/* Mercedes-Benz Logo */}
           <div className="flex items-center">
-            <div className="w-12 h-12 rounded-full bg-gradient-to-br from-gray-800 to-gray-600 flex items-center justify-center mr-3">
-              <svg className="w-8 h-8 text-white" viewBox="0 0 24 24" fill="currentColor">
-                <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="1" fill="none"/>
-                <path d="M12 2 L12 12 L6 18 M12 12 L18 18 M12 12 L12 12" stroke="currentColor" strokeWidth="1.5" fill="none"/>
-              </svg>
-            </div>
+            <img 
+              src="/lovable-uploads/715de681-9acc-4e80-aab1-dcc3e31c3a27.png" 
+              alt="Mercedes-Benz Logo" 
+              className="w-12 h-12 mr-3"
+            />
             <div>
               <h1 className="text-xl font-bold text-mercedes-charcoal">Mercedes-Benz</h1>
               <p className="text-sm text-mercedes-gray-medium">Collision Center</p>
             </div>
           </div>
 
-          {/* CTA Button */}
+          {/* CTA Button with micro animations */}
           <Button 
-            className="gradient-mercedes hover:opacity-90 transition-opacity duration-300"
+            className="gradient-mercedes hover:opacity-90 transition-all duration-300 transform hover:scale-105 hover:shadow-lg active:scale-95 shadow-md"
             onClick={() => window.location.href = 'https://mbusa-cc.lovable.app/collision-center'}
           >
             Submit Your Application

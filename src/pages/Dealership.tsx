@@ -1,10 +1,7 @@
-
 import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
-import Header from '@/components/Header';
-import Footer from '@/components/Footer';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import {
@@ -118,7 +115,6 @@ const Dealership = () => {
 
   return (
     <div className="min-h-screen">
-      <Header />
       <main className="py-20">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center animate-fade-in mb-12">
@@ -286,7 +282,6 @@ const Dealership = () => {
           </div>
         </div>
       </main>
-      <Footer />
     </div>
   );
 };

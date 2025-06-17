@@ -1,12 +1,9 @@
 
 import React from 'react';
-import Header from '@/components/Header';
-import Footer from '@/components/Footer';
 
 const MBUsa = () => {
   return (
     <div className="min-h-screen">
-      <Header />
       <main className="py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center animate-fade-in">
@@ -29,7 +26,6 @@ const MBUsa = () => {
           </div>
         </div>
       </main>
-      <Footer />
     </div>
   );
 };
